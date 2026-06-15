@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Convite Aniversário da Princesa Maitê</title>
+  <link rel="shortcut icon" href="princesas.png" type="logo" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0020;
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    #scene {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 580px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1a0530 0%, #3d0f6b 40%, #6b2fa0 70%, #c06ec0 100%);
+      border-radius: 20px;
+      margin: 20px auto;
+    }
+
+    /* ===== STARS ===== */
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    /* ===== PETALS ===== */
+    .petal {
+      position: absolute;
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 50% 0;
+      animation: fall linear forwards;
+      z-index: 5;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0%   { top: -20px; opacity: 1; transform: rotate(0deg) translateX(0); }
+      100% { top: 110%;  opacity: 0; transform: rotate(360deg) translateX(30px); }
+    }
+
+    /* ===== CASTLE ===== */
+    #castle-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+    }
+
+    /* ===== GATE ===== */
+    #gate {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 130px;
+      display: flex;
+      gap: 2px;
+      z-index: 10;
+    }
+
+    .door {
+      flex: 1;
+      background: linear-gradient(135deg, #7a2d8c 0%, #4a1060 100%);
+      border: 2px solid #f0c040;
+      transform-origin: var(--origin);
+      transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 2px;
+    }
+    #door-left  { --origin: left center;  border-radius: 0 2px 2px 0; }
+    #door-right { --origin: right center; border-radius: 2px 0 0 2px; }
+    #door-left.open  { transform: perspective(200px) rotateY(-80deg); }
+    #door-right.open { transform: perspective(200px) rotateY(80deg); }
+
+    .door-detail {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .door-diamond {
+      width: 14px; height: 14px;
+      background: #f0c040;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    /* ===== INFO CARD ===== */
+    #info-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      opacity: 0;
+      transition: all 1s ease 1.2s;
+      background: linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(255,240,255,0.97) 100%);
+      border: 2px solid #c060c0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      width: 88%;
+      max-width: 360px;
+      text-align: center;
+      z-index: 20;
+      box-shadow: 0 8px 32px rgba(100,0,120,0.25);
+    }
+    #info-card.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    #info-card .crown { font-size: 28px; margin-bottom: 2px; }
+
+    #info-card h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: #6b2fa0;
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+    #info-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: #3d0f6b;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c060c0, transparent);
+      margin: 8px auto;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #4a1060;
+      margin: 5px 0;
+      text-align: left;
+    }
+    .info-icon  { font-size: 15px; color: #c060c0; flex-shrink: 0; margin-top: 1px; }
+    .info-label { font-weight: 700; color: #6b2fa0; }
+
+    .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #f0c040, #e0a020);
+      color: #3d0f6b;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin: 8px 0;
+      letter-spacing: 1px;
+    }
+
+    /* ===== RSVP ===== */
+    #rsvp-section { margin-top: 10px; }
+    #rsvp-section p { font-size: 12px; color: #6b2fa0; margin-bottom: 7px; }
+
+    #name-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #c060c0;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #3d0f6b;
+      background: rgba(255,240,255,0.6);
+      margin-bottom: 8px;
+      outline: none;
+      font-family: 'Lato', sans-serif;
+    }
+    #name-input:focus { border-color: #8b30c0; background: #fff; }
+
+    .btn-group { display: flex; gap: 8px; }
+
+    .rsvp-btn {
+      flex: 1;
+      padding: 9px 0;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .rsvp-btn:active { transform: scale(0.97); }
+
+    #btn-yes {
+      background: linear-gradient(135deg, #25d366, #128c4a);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(18,140,74,0.35);
+    }
+    #btn-yes:hover { box-shadow: 0 4px 14px rgba(18,140,74,0.5); }
+
+    #btn-no {
+      background: rgba(200,180,220,0.3);
+      color: #6b2fa0;
+      border: 1.5px solid #c060c0;
+    }
+
+    #rsvp-result {
+      display: none;
+      font-size: 13px;
+      color: #3d0f6b;
+      padding: 10px;
+      background: rgba(200,150,220,0.15);
+      border-radius: 8px;
+      border: 1px solid #c060c0;
+      line-height: 1.5;
+    }
+    #rsvp-result.show { display: block; }
+
+    /* ===== SPARKLES ===== */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkle-anim 1s forwards;
+      z-index: 30;
+      font-size: 18px;
+    }
+    @keyframes sparkle-anim {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-40px) scale(0.5); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scene">
+  <div id="stars-container"></div>
+
+  <!-- CASTELO SVG -->
+  <div id="castle-wrap">
+    <svg width="340" height="260" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Torre esquerda -->
+      <rect x="20" y="100" width="60" height="160" fill="#3d0f6b" stroke="#f0c040" stroke-width="1.5"/>
+      <rect x="20" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="40" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="60" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <polygon points="50,30 20,80 80,80" fill="#8b30c0" stroke="#f0c040" stroke-width="1.5"/>
+      <line x1="50" y1="30" x2="50" y2="5" stroke="#f0c040" stroke-width="1.5"/>
+      <polygon points="50,5 65,12 50,19" fill="#f0c040"/>
+      <rect x="35" y="115" width="30" height="25" rx="15" ry="8" fill="#c8a0e8" stroke="#f0c040" stroke-width="1"/>
+      <!-- Torre direita -->
+      <rect x="260" y="100" width="60" height="160" fill="#3d0f6b" stroke="#f0c040" stroke-width="1.5"/>
+      <rect x="260" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="280" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="300" y="80" width="15" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <polygon points="290,30 260,80 320,80" fill="#8b30c0" stroke="#f0c040" stroke-width="1.5"/>
+      <line x1="290" y1="30" x2="290" y2="5" stroke="#f0c040" stroke-width="1.5"/>
+      <polygon points="290,5 305,12 290,19" fill="#f0c040"/>
+      <rect x="275" y="115" width="30" height="25" rx="15" ry="8" fill="#c8a0e8" stroke="#f0c040" stroke-width="1"/>
+      <!-- Muro central -->
+      <rect x="80" y="140" width="180" height="120" fill="#4a1060" stroke="#f0c040" stroke-width="1.5"/>
+      <rect x="80"  y="120" width="25" height="30" fill="#4a1060" stroke="#f0c040" stroke-width="1"/>
+      <rect x="120" y="120" width="25" height="30" fill="#4a1060" stroke="#f0c040" stroke-width="1"/>
+      <rect x="160" y="120" width="25" height="30" fill="#4a1060" stroke="#f0c040" stroke-width="1"/>
+      <rect x="200" y="120" width="25" height="30" fill="#4a1060" stroke="#f0c040" stroke-width="1"/>
+      <rect x="240" y="120" width="25" height="30" fill="#4a1060" stroke="#f0c040" stroke-width="1"/>
+      <!-- Torre central -->
+      <rect x="120" y="60" width="100" height="200" fill="#3d0f6b" stroke="#f0c040" stroke-width="1.5"/>
+      <rect x="120" y="40" width="20" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="150" y="40" width="20" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <rect x="180" y="40" width="20" height="30" fill="#3d0f6b" stroke="#f0c040" stroke-width="1"/>
+      <polygon points="170,0 120,40 220,40" fill="#a040c0" stroke="#f0c040" stroke-width="1.5"/>
+      <line x1="170" y1="0" x2="170" y2="-22" stroke="#f0c040" stroke-width="2"/>
+      <polygon points="170,-22 188,-13 170,-4" fill="#f0c040"/>
+      <!-- Arco do portão -->
+      <path d="M119,260 L119,175 Q119,150 170,150 Q221,150 221,175 L221,260" fill="#1a0530" stroke="#f0c040" stroke-width="2"/>
+      <rect x="118" y="255" width="104" height="10" fill="#1a0530"/>
+      <!-- Janela central -->
+      <rect x="150" y="75" width="40" height="35" rx="20" ry="10" fill="#c8a0e8" stroke="#f0c040" stroke-width="1.5"/>
+      <text x="170" y="96" text-anchor="middle" font-size="14" fill="#f0c040">★</text>
+      <!-- Janelas laterais -->
+      <rect x="90"  y="160" width="24" height="20" rx="12" ry="6" fill="#c8a0e8" stroke="#f0c040" stroke-width="1"/>
+      <rect x="226" y="160" width="24" height="20" rx="12" ry="6" fill="#c8a0e8" stroke="#f0c040" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- PORTÃO (duas portas) -->
+  <div id="gate">
+    <div class="door" id="door-left">
+      <div class="door-detail">
+        <div class="door-diamond"></div>
+        <div class="door-diamond" style="width:10px;height:10px;"></div>
+        <div class="door-diamond"></div>
+      </div>
+    </div>
+    <div class="door" id="door-right">
+      <div class="door-detail">
+        <div class="door-diamond"></div>
+        <div class="door-diamond" style="width:10px;height:10px;"></div>
+        <div class="door-diamond"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD DE INFORMAÇÕES -->
+  <div id="info-card">
+    <div class="crown">👑</div>
+    <h1>Você está convidado(a) para o</h1>
+
+    <!-- ============================================================
+         ✏️  EDITE AQUI: Nome do evento
+         ============================================================ -->
+    <h2>Baile da Princesa Maitê</h2>
+
+    <!-- ============================================================
+         ✏️  EDITE AQUI: Tag / subtítulo
+         ============================================================ -->
+    <div class="tag">✨ Aniversário Real ✨</div>
+
+    <div class="divider"></div>
+
+    <!-- ============================================================
+         ✏️  EDITE AQUI: Informações do evento
+         ============================================================ -->
+    <div class="info-row">
+      <span class="info-icon">🎂</span>
+      <span><span class="info-label">Aniversariante:</span> Maitê Baruc</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📅</span>
+      <span><span class="info-label">Data:</span> 21 de junho de 2026</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🕓</span>
+      <span><span class="info-label">Horário:</span> 14h00</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📍</span>
+      <span><span class="info-label">Local:</span> Victória Castelinho, Rua Netuno, 200 - Jardim Adelina - Cotia/SP</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RSVP -->
+    <div id="rsvp-section">
+      <p>💌 Confirme sua presença no reino:</p>
+      <input type="text" id="name-input" placeholder="Seu nome, nobre convidado(a)..." />
+      <div class="btn-group">
+        <button class="rsvp-btn" id="btn-yes" onclick="confirmYes()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="white" style="vertical-align:-2px;margin-right:4px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.549 4.116 1.51 5.847L.057 23.428a.5.5 0 0 0 .514.572l5.752-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.805 9.805 0 0 1-5.027-1.383l-.36-.214-3.733.978.998-3.646-.234-.374A9.796 9.796 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Confirmar via WhatsApp
+        </button>
+        <button class="rsvp-btn" id="btn-no" onclick="confirmNo()">Não poderei ir</button>
+      </div>
+      <div id="rsvp-result"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ================================================================
+     ✏️  EDITE AQUI: Número do WhatsApp para receber as confirmações
+         Coloque apenas números: código do país + DDD + número
+         Exemplo Brasil: 5511999990000
+     ================================================================ */
+  const WHATSAPP_NUMERO = "5511997361270";
+
+  /* ================================================================
+     ✏️  EDITE AQUI: Mensagem que será enviada no WhatsApp
+         Use {nome} para inserir o nome digitado pelo convidado
+     ================================================================ */
+  const WHATSAPP_MENSAGEM = "Olá! 👑✨ Eu, {nome}, confirmo minha presença no Baile da Princesa Maitê! Até lá! 🎉";
+
+  // ---- NÃO É NECESSÁRIO EDITAR ABAIXO DESTA LINHA ----
+
+  const scene = document.getElementById('scene');
+
+  // Estrelas
+  const starsContainer = document.getElementById('stars-container');
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*65}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s`;
+    starsContainer.appendChild(s);
+  }
+
+  // Pétalas
+  const petalColors = ['#f0c0e0','#e080c0','#ffd6f0','#c060a0','#ffb3de'];
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random()*100}%;background:${petalColors[Math.floor(Math.random()*petalColors.length)]};animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*2}s;transform:rotate(${Math.random()*360}deg)`;
+    scene.appendChild(p);
+    setTimeout(() => p.remove(), 8000);
+  }
+  setInterval(spawnPetal, 400);
+
+  // Abre o portão automaticamente
+  setTimeout(() => {
+    document.getElementById('door-left').classList.add('open');
+    document.getElementById('door-right').classList.add('open');
+    setTimeout(() => {
+      document.getElementById('info-card').classList.add('visible');
+    }, 1200);
+  }, 800);
+
+  // Partículas no mouse
+  document.addEventListener('mousemove', (e) => {
+    if (Math.random() > 0.85) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+      const rect = scene.getBoundingClientRect();
+      sp.style.left = (e.clientX - rect.left) + 'px';
+      sp.style.top  = (e.clientY - rect.top)  + 'px';
+      scene.appendChild(sp);
+      setTimeout(() => sp.remove(), 1000);
+    }
+  });
+
+  function confirmYes() {
+    const name = document.getElementById('name-input').value.trim();
+    const guestName = name || 'Convidado(a)';
+
+    const msg = WHATSAPP_MENSAGEM.replace('{nome}', guestName);
+    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+
+    const result = document.getElementById('rsvp-result');
+    result.innerHTML = `🎉 Que alegria, <strong>${guestName}</strong>!<br>Você será redirecionado(a) ao WhatsApp para confirmar. 💜👑`;
+    result.className = 'show';
+    document.querySelector('.btn-group').style.display = 'none';
+    document.getElementById('name-input').style.display = 'none';
+
+    // Confetes
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.textContent = ['✨','👑','💜','🌟','🎉'][Math.floor(Math.random()*5)];
+        sp.style.left = (60 + Math.random()*200) + 'px';
+        sp.style.top  = (50 + Math.random()*300) + 'px';
+        sp.style.fontSize = (14 + Math.random()*14) + 'px';
+        scene.appendChild(sp);
+        setTimeout(() => sp.remove(), 1000);
+      }, i * 100);
+    }
+  }
+
+  function confirmNo() {
+    const result = document.getElementById('rsvp-result');
+    result.innerHTML = `😢 Que pena! Você será sentido(a) no reino.<br>Obrigado por avisar. 💜`;
+    result.className = 'show';
+    document.querySelector('.btn-group').style.display = 'none';
+    document.getElementById('name-input').style.display = 'none';
+  }
+</script>
+</body>
+</html>
